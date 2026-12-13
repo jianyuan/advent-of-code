@@ -15,14 +15,14 @@ def get_data(input: str) -> list[int]:
 
 
 def part_1(data: list[int]) -> int:
-    counter = Counter(data)
-    top_3 = [num for (num, _count) in counter.most_common(3)]
+    counts = Counter(data)
+    top_3 = [num for (num, _count) in counts.most_common(3)]
     return reduce(lambda a, b: a * b, top_3)
 
 
 def part_2(data: list[int]) -> int:
-    counter = Counter(data)
-    last_3 = [num for (num, _count) in counter.most_common()[:-4:-1]]
+    counts = Counter(data)
+    last_3 = [num for (num, _count) in counts.most_common()[:-4:-1]]
     return reduce(lambda a, b: a * b, last_3)
 
 
